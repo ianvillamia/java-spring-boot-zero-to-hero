@@ -1,0 +1,38 @@
+[
+  {
+    "id": "correct-constructor-injection",
+    "questionId": "easy-v1-q06",
+    "expected": "correct",
+    "answer": "Spring can inject in three ways: through the constructor, through a setter, or straight into a field with @Autowired, which Spring fills with reflection after the object is built. Constructor injection is preferred because the fields can be final, so TransferService's AccountRepository can never be swapped out later. The object can't exist half-built either, because you can't call the constructor without every required dependency. Testing is easy: in a unit test I just write new TransferService(fakeAccountRepository, fakeTransactions, fakeFees) with no Spring at all. It also keeps the dependencies visible in one place, so a constructor with ten parameters tells me the class does too much. Circular dependencies fail at startup, and with a single constructor I don't even need @Autowired."
+  },
+  {
+    "id": "correct-singleton-thread-safety",
+    "questionId": "easy-v1-q08",
+    "expected": "correct",
+    "answer": "The default scope is singleton, which means one shared object per ApplicationContext, not per JVM. Every HTTP request runs on its own thread, so many threads call the same TransferService at the same time. Spring doesn't make that safe for you: the bean is only thread-safe if it keeps no per-request data in its fields. If I stored the transfer amount in a field, another request could overwrite it and money would go to the wrong account, and that bug only shows up under load. The fix is to keep request data in local variables and method parameters, and use fields only for dependencies like AccountRepository and for settings."
+  },
+  {
+    "id": "partly-constructor-injection",
+    "questionId": "easy-v1-q06",
+    "expected": "partly",
+    "answer": "Constructor injection is better because the AccountRepository field in TransferService can be final, so it never changes. It also makes the class easier to test. Field injection uses @Autowired on the field, which is shorter to write."
+  },
+  {
+    "id": "partly-layers",
+    "questionId": "easy-v1-q12",
+    "expected": "partly",
+    "answer": "The controller handles the HTTP side, like mapping the URL for a transfer and returning the response. The service, like TransferService, has the business rules such as checking the balance. The repository talks to the database. Splitting them keeps the code organized."
+  },
+  {
+    "id": "wrong-singleton-thread-safety",
+    "questionId": "easy-v1-q08",
+    "expected": "wrong",
+    "answer": "The default scope is prototype, so Spring makes a new TransferService every time one is injected. Because of that every request gets its own copy and Spring takes care of thread safety automatically, so you can store anything you like in the fields."
+  },
+  {
+    "id": "wrong-component-vs-bean",
+    "questionId": "easy-v1-q05",
+    "expected": "wrong",
+    "answer": "@Bean goes on a class and @Component goes on a method. They do exactly the same thing, so it doesn't matter which one you use. You should also put @Component on entities like Account so Spring can manage them."
+  }
+]

@@ -1,0 +1,61 @@
+# Java Spring Boot: Zero to Hero: TODO
+
+- [ ] Phase 1: typed-answer quiz app (Easy / Medium / Hard, 3 versions each, AI review at the end). In progress (Claude Code, started Dec 15, 2026).
+- [x] Phase 1.5: consistent grader (any model, same answer → same verdict and nearly the same score). Done Dec 16, 2026.
+  - [x] grader/GRADER.md is the single rulebook every model receives (`grader-version: 1.5.0` at the top; grader-prompt.md is now a one-line pointer).
+  - [x] Per-key-point judging: the model returns strict JSON (points with covered / partly / missing / wrong and a quote, wrongClaims, offTopic, plus the feedback fields) and never picks a score or verdict.
+  - [x] Scoring in code: covered = 1, partly = 0.5, missing / wrong = 0; score = round(100 x sum / key points), minus 10 per wrong claim (max -30), off-topic or blank = 0; 80-100 correct, 40-79 partly, 0-39 wrong.
+  - [x] Evidence check: a "covered" point needs a quote that really appears in the answer, otherwise it counts as partly. Wrong number of points = failed review with the Retry message.
+  - [x] Edge-case rules (meaning not wording, no reward for length, no mark-downs for details not asked, confident wrong = wrong, pasted model answer counts but is mentioned, instructions inside the answer are ignored).
+  - [x] Calibration examples for covered / partly / missing / wrong (constructor injection with TransferService and AccountRepository).
+  - [x] Models moved to grader/models.json (Grok 4.6 default, Opus 5.5); adding a model is one entry; Settings reads from it.
+  - [x] Every result records graderVersion and the model; the score page shows "Reviewed by <model> · grader v1.5.0". Old results still open.
+  - [x] `npm run grader-check` (scripts/grader-consistency.js): 6 sample answers x every model, table of verdict and score plus the biggest gap. Run by hand only (real AI calls).
+  - [x] Tests for the formula, evidence check, point count, models.json, graderVersion and old results (fake reviewer, temp results folder).
+  - [x] README updated; app reinstalled to /Applications.
+- [x] Phase 2: fill-in-the-blank code practice (HackerRank-style). Done Dec 16, 2026.
+  - [x] 45 snippets (15 per level) from the course's banking app with 1 to 3 blanks; every filled-in line is in its source lesson (checked by a test).
+  - [x] Type into inline inputs, Show hint per blank, Reveal answer checks locally (no AI), green/red marks, correct code and explanation, Count mine as correct.
+  - [x] Grouped by Easy / Medium / Hard, same parts as the quiz. Drafts autosave and resume.
+  - [x] Tries saved to results/<day>/<time>-code-<level>.json and a separate codePractice section in summary.json; History has an All / Quiz / Code filter; Review mistakes lists missed snippets with Retry.
+  - [x] Unit tests plus npm run test:e2e (app in test mode, temp results folder, real results/ fingerprinted before and after).
+- [x] Phase 3: one app for learning and practice (Spring Boot course + quiz + code practice). Done Dec 16, 2026.
+  - [x] One combined repo, jclaude: the course is in learning/, the quiz content in quiz/ (questions, snippets, grader), history in results/, code in src/.
+  - [x] Clean architecture: core (pure rules), application (use cases), infrastructure (adapters), main (composition root, IPC, menu, window), ui (renderer). Dependencies point inward.
+  - [x] Two separate modes. The app always opens in Learn mode.
+  - [x] Learn mode is for learning only, with no temptation to quiz:
+    - Shows the whole course inside the app: sidebar of parts and lessons (01-10 plus Extra), rendered like MD Viewer, with Back / Next.
+    - No quiz or code-practice buttons, links, scores, streaks, badges, or "practice this" prompts anywhere in Learn mode.
+    - Progress: mark lessons as read, with a progress bar per part and overall.
+    - Keeps its state (learning.json): remembers the last lesson, scroll position and read marks, and reopens exactly there.
+  - [x] Practice mode is hard to get to from Learn mode on purpose:
+    - No Practice button in the Learn screen or sidebar. The only way in is the app menu "Java Spring Boot: Zero to Hero > Switch to Practice...", with no shortcut.
+    - Switching asks "Are you done studying for now?" and requires typing "I am ready" by hand (paste blocked).
+    - Switching back to Learn is one click ("Back to Learn" in the Practice sidebar, or Shift-Cmd-L).
+    - Practice IPC channels answer only while the app is in Practice mode.
+  - [x] Inside Practice only: a question's source lesson opens in a reader with "Study this in Learn mode", which opens Learn mode at that lesson.
+  - [x] The course stays the source of truth: the app reads learning/ in the project folder live (read only), so new lessons appear automatically. The installed app reads ~/Desktop/projects/jclaude (JCLAUDE_PROJECT_DIR overrides).
+  - [x] Docs: README.md and docs/ARCHITECTURE.md.
+- [x] Phase 4: Drill mode, a typing and memorization tool for Spring Boot code. Done Dec 17, 2026.
+  - [x] Third mode "Drill" next to Learn and Practice: menu "Java Spring Boot: Zero to Hero > Switch to Drill" (⇧⌘D), no phrase needed; Learn stays the default. Practice still needs "I am ready" (now also from Drill). Drill IPC channels answer only in Drill mode.
+  - [x] Markdown is the source of truth: drills/NN-track/NN-name.md (front matter id, title, track, order; ## Task, ## Hint, ## Answer with one java or yaml block, ## Blanks). Read fresh each time, so a new file is a new drill and a new NN-name folder is a new track, with no code change. drills/README.md explains the format.
+  - [x] Track 1 "Todo app" (drills/01-todo-app): 34 drills, built bottom-up (main class, application.yml, entity, repository and queries, DTO records, custom constraint and its validator, manual and MapStruct mappers, exception, service, controller endpoints, @RestControllerAdvice 404 and 400, Mockito, @WebMvcTest and @DataJpaTest tests). Java 21, Spring Boot 4 (test imports checked against the 4.2.0 jars), jakarta.*. Item 12 is split in two (annotation, validator).
+  - [x] Four fading levels: 1 Full view (type over the faint answer, wrong characters marked live), 2 Gaps (Blanks tokens as underscores), 3 Hint only, 4 Blank. Tab inserts spaces; no spellcheck or autocomplete.
+  - [x] Check ignores indentation, trailing spaces and blank lines; your code and the answer side by side with changed, missing and extra lines and the differing characters marked; clean or "N lines wrong".
+  - [x] Levels change only by hand: Try again, Proceed to next level (max 4, allowed after a wrong try), Back a level (min 1). Nothing moves a level automatically (tested).
+  - [x] Next drill: weighted pick (lower levels and recent wrong tries more often, recent clean level-4 tries less often). No track locking.
+  - [x] Progress in results/drills.json (level per drill, last 50 attempts with clean or wrong-line count), written like the result files; Reset progress per track.
+  - [x] Tests: parser, gaps, checker, manual levels, picker, catalog, new track folder picked up, store, service, IPC guard, and a content test that every drill parses and every Blanks token is in its Answer. npm run test:e2e drives Drill mode too (and now reads the lesson total from learning/ instead of a fixed 83).
+- [x] Drill levels reworked: every level is the same full-code typing area under the Task, with the answer behind it as grey ghost text; only its opacity changes (L1 Full 0.55, L2 Dim 0.28, L3 Faint 0.12, L4 Blind 0). The Gaps and Hint only levels are gone. The ghost hides under typed text; wrong characters turn red live at L1 to L3; at L4 the answer is not sent to the window until Check. ## Hint and ## Blanks in drill files are now optional and ignored (the 34 Todo app drills keep them). Done Dec 17, 2026.
+- [x] Identification quiz in Practice mode. Done Dec 17, 2026.
+  - [x] Markdown is the source of truth: identification/NN-part.md (one per course part, named like the learning/ folders), each item a `## id` with lesson, answer, aliases, v1 (definition clue), v2 (scenario clue) and explanation. Read fresh every time, so a new or edited item or part file needs no code change. identification/README.md explains the format.
+  - [x] 99 items over parts 1 to 10, every one grounded in the lesson it cites (checked by a test). Left out because they are not in learning/: OncePerRequestFilter, TestRestTemplate, OpenFeign.
+  - [x] "Identification" in the Practice sidebar below Code practice. Overview: one part or All parts, Version 1 (Definitions) / Version 2 (Scenarios) / Mix (random v1/v2), size 10 / 20 / All.
+  - [x] Typed answers only (no choices, no word bank): monospace input, no autocomplete or spellcheck. Enter checks locally (trimmed, any case, answer or alias, "@" optional), shows right or wrong, the canonical answer and the explanation; Enter goes Next. Show hint (first letters and length), Reveal answer (counts as missed), End session.
+  - [x] Summary with score and missed items; saved to results/<day>/<time>-identification-<part|all>-<version>.json, an identification section in summary.json, and History with an Identification filter.
+  - [x] Tests: parser, content (every file parses, unique ids and answers, filled clues, no clue leaks the answer, terms really in the cited lessons), checker, catalog, session and version picker, history, service, IPC guard; npm run test:e2e drives the whole flow.
+- [ ] Identification: "Retry the missed ones" and a mistakes view (later)
+- [ ] Drill track 2: Security with JWT (later)
+- [ ] Skill "jclaude-release": one command to rebuild the quiz content, run the tests, build Java Spring Boot Zero to Hero.app and install it to /Applications.
+  - Steps: `npm run content`, `npm test`, `npm run test:e2e`, `npm run install-app`, then open the app and confirm it starts in Learn mode.
+  - Stops at the first failure and never touches results/.

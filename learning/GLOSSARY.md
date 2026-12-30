@@ -1,0 +1,81 @@
+# Glossary
+
+Short, plain definitions of terms used in the course, in alphabetical order. Each entry links to the lesson that explains it in depth.
+
+- **Agent**: a small add-on loaded into the JVM that can change classes while the program runs. Mockito's inline mock maker uses one. See [9.8](09-testing/08-mockito-basics.md).
+- **Annotation**: a label that starts with `@` and adds information (metadata) to code. It does nothing on its own; a compiler, tool, or framework reads it and acts. See [10.1](10-common-annotations/01-how-annotations-actually-work.md).
+- **application.properties**: Spring Boot's runtime settings file (or `application.yml`) in `src/main/resources`. It says how the app behaves when it runs, such as the port or database URL, and is the same in Maven and Gradle projects. See [2.6](02-spring-core/06-profiles-and-configuration.md) and [E.1](extra/01-build-tools-and-config.md).
+- **Argument captor**: a Mockito object that catches the argument passed to a mock, so the test can check it field by field. See [9.10](09-testing/10-mockito-deeper.md).
+- **Argument matcher**: a Mockito helper, such as `any()` or `eq(...)`, that describes which arguments a stub or verification should match. See [9.8](09-testing/08-mockito-basics.md).
+- **Arrange, Act, Assert (AAA)**: the three steps of a clear test. Arrange sets up the objects, Act runs the one thing being tested, Assert checks the result. See [9.3](09-testing/03-arrange-act-assert.md).
+- **Assertion**: a check in a test that the actual result matches what you expected. If it doesn't, the test fails. See [9.4](09-testing/04-assertions-with-assertj.md).
+- **AssertJ**: a library for writing assertions that read like sentences, starting with `assertThat(...)`. See [9.4](09-testing/04-assertions-with-assertj.md).
+- **Automated test**: code that runs your code and checks the result, with no person clicking or reading output. See [9.1](09-testing/01-why-we-test-and-the-test-pyramid.md).
+- **Bean post-processor**: a Spring object that gets a look at every bean as it's created, and can change or wrap it. Many `@Enable...` annotations work by registering one. See [2.4](02-spring-core/04-bean-scopes-and-lifecycle.md).
+- **BOM (bill of materials)**: a tested list of library versions that work together. Spring Boot's BOM comes in through `spring-boot-starter-parent`, so starters and drivers need no version number. See [3.1](03-fundamentals/01-spring-initializr-and-common-starters.md) and [E.2](extra/02-what-is-a-classpath.md).
+- **Branch coverage**: the share of decision paths (both sides of each `if`) that the tests run. See [9.16](09-testing/16-what-makes-a-good-test.md).
+- **build.gradle**: Gradle's build file, a script written in Groovy (`build.gradle.kts` is the Kotlin version). It lists dependencies and plugins and says how the app is built. See [E.1](extra/01-build-tools-and-config.md).
+- **Code coverage**: a measure of how much of your code runs during the tests. It shows what's untested, not whether the tests check anything. See [9.16](09-testing/16-what-makes-a-good-test.md).
+- **Composed annotation**: an annotation built from other annotations, such as `@RestController`, which carries `@Controller` and `@ResponseBody`. See [10.1](10-common-annotations/01-how-annotations-actually-work.md).
+- **Constraint annotation**: an annotation that declares a validation rule, such as `@NotBlank` or `@Positive`, checked by Jakarta Validation. See [3.7](03-fundamentals/07-validation.md).
+- **Context cache**: Spring's store of application contexts already started for tests, reused by any test class with exactly the same configuration. See [9.13](09-testing/13-integration-tests-springboottest.md).
+- **Custom annotation**: an annotation type you declare yourself with `@interface`, together with the code that reads it. See [10.2](10-common-annotations/02-writing-your-own-annotation.md).
+- **Dummy**: a test double that is only passed in to fill a parameter and is never used. See [9.8](09-testing/08-mockito-basics.md).
+- **Edge case**: an input at or beyond the limits of what the code expects, such as a withdrawal of exactly the balance, or of zero. See [9.5](09-testing/05-edge-cases-and-exceptions.md).
+- **End-to-end test (E2E)**: a test of the whole running system from the outside, the way a real client uses it. See [9.1](09-testing/01-why-we-test-and-the-test-pyramid.md).
+- **Extension (JUnit)**: a plug-in that adds behavior to JUnit tests, such as `MockitoExtension` creating mocks or `SpringExtension` starting a context. See [9.9](09-testing/09-mockito-in-practice.md).
+- **Fake**: a test double that is a simpler working version of the real thing, such as an in-memory repository. See [9.8](09-testing/08-mockito-basics.md).
+- **FIRST**: the qualities of a good unit test: Fast, Independent, Repeatable, Self-validating, and Timely. See [9.16](09-testing/16-what-makes-a-good-test.md).
+- **Fixture (test fixture)**: the objects and data a test needs to be in place before it runs. See [9.3](09-testing/03-arrange-act-assert.md) and [9.15](09-testing/15-test-data-builders-and-fixtures.md).
+- **Flaky test**: a test that sometimes passes and sometimes fails with no change in the code. See [9.16](09-testing/16-what-makes-a-good-test.md).
+- **Functional interface**: an interface with exactly one abstract method, so a lambda can implement it. See [10.1](10-common-annotations/01-how-annotations-actually-work.md).
+- **Gradle**: a Java build tool (2012) that uses a Groovy or Kotlin script instead of XML and speeds up builds by skipping unchanged work and caching results. See [E.1](extra/01-build-tools-and-config.md).
+- **gradle.properties**: an optional file with settings for Gradle itself, such as build memory or shared version numbers. It is not for app settings. See [E.1](extra/01-build-tools-and-config.md).
+- **Happy path**: the normal case where everything goes right, such as a transfer with enough money. See [9.1](09-testing/01-why-we-test-and-the-test-pyramid.md).
+- **Ice cream cone**: the upside-down test pyramid: many slow end-to-end tests and few unit tests. See [9.1](09-testing/01-why-we-test-and-the-test-pyramid.md).
+- **Idempotent**: describes a request that has the same effect whether it's sent once or many times, like `PUT` and `DELETE`. See [10.3](10-common-annotations/03-everyday-annotations-cheat-sheet.md).
+- **Integration test**: a test that checks several real parts working together, such as a service with a real database. See [9.1](09-testing/01-why-we-test-and-the-test-pyramid.md) and [9.13](09-testing/13-integration-tests-springboottest.md).
+- **Interaction verification**: checking that the code called a collaborator in the expected way, for example with Mockito's `verify`. See [9.9](09-testing/09-mockito-in-practice.md).
+- **JaCoCo**: a common Java tool that measures code coverage. See [9.16](09-testing/16-what-makes-a-good-test.md).
+- **JsonPath**: a small language for pointing at a value inside JSON, such as `$.balance`. See [9.11](09-testing/11-controller-tests-webmvctest.md).
+- **JUnit 5**: the standard Java testing framework. It's made of the JUnit Platform, which launches tests, and JUnit Jupiter, the API you write tests with. See [9.2](09-testing/02-your-first-unit-test.md).
+- **Line coverage**: the share of code lines that run during the tests. See [9.16](09-testing/16-what-makes-a-good-test.md).
+- **Maven**: a Java build tool (2004) that downloads dependencies, compiles, tests, and packages a jar, following a fixed lifecycle described in `pom.xml`. See [E.1](extra/01-build-tools-and-config.md).
+- **Maven Central**: the big public online store of Java libraries that both Maven and Gradle download dependencies from. See [E.1](extra/01-build-tools-and-config.md).
+- **Meta-annotation**: an annotation placed on another annotation's declaration, such as `@Retention` or `@Target`. See [10.1](10-common-annotations/01-how-annotations-actually-work.md).
+- **Metadata**: data about other data or code, rather than the data itself. See [10.1](10-common-annotations/01-how-annotations-actually-work.md).
+- **Mock**: a test double that records the calls made to it, so the test can check them afterwards. See [9.8](09-testing/08-mockito-basics.md).
+- **Mockito**: the most common Java library for creating mocks and other test doubles. See [9.8](09-testing/08-mockito-basics.md).
+- **MockMvc**: a Spring testing tool that sends fake HTTP requests through Spring MVC without starting a real server. See [9.11](09-testing/11-controller-tests-webmvctest.md).
+- **Mutation testing**: a tool makes small changes (mutants) to your code and checks whether any test fails; if none does, the tests missed that line. See [9.16](09-testing/16-what-makes-a-good-test.md).
+- **Object Mother**: a class with static methods that return ready-made test objects, such as `AccountTestData.accountWithBalance("100.00")`. See [9.15](09-testing/15-test-data-builders-and-fixtures.md).
+- **Parameterized test**: one test method that JUnit runs several times with different inputs. See [9.7](09-testing/07-parameterized-tests.md).
+- **Partial mock**: a spy with some of its methods replaced. Needing one usually means the class does too much. See [9.10](09-testing/10-mockito-deeper.md).
+- **PIT**: a common mutation testing tool for Java. See [9.16](09-testing/16-what-makes-a-good-test.md).
+- **pom.xml**: Maven's build file, written in XML. It names the project and lists its dependencies and plugins. See [1.3](01-history-and-why/03-spring-boot-arrives-2014.md) and [E.1](extra/01-build-tools-and-config.md).
+- **Query parameter**: a `name=value` pair after the `?` in a URL, such as `?search=milk`. See [3.3](03-fundamentals/03-controller-layer.md).
+- **Refactoring**: changing how code is written without changing what it does. See [9.1](09-testing/01-why-we-test-and-the-test-pyramid.md) and [9.16](09-testing/16-what-makes-a-good-test.md).
+- **Reflection**: Java's ability to inspect classes, methods, fields, and annotations while the program runs. See [10.1](10-common-annotations/01-how-annotations-actually-work.md).
+- **Regression test**: a test that guards against a fixed bug coming back. A bug that returns is called a regression. See [9.1](09-testing/01-why-we-test-and-the-test-pyramid.md).
+- **Result matcher**: a MockMvc check on a response, such as its status code or a JSON value. See [9.11](09-testing/11-controller-tests-webmvctest.md).
+- **Retention**: how long an annotation is kept: only in source code, in the `.class` file, or visible to reflection at runtime. See [10.1](10-common-annotations/01-how-annotations-actually-work.md).
+- **Ryuk**: a small helper container that Testcontainers starts to delete the test containers when the tests end, even after a crash. See [9.14](09-testing/14-testcontainers.md).
+- **Side effect**: a change a method makes beyond its return value, such as saving a row or changing a balance. See [9.5](09-testing/05-edge-cases-and-exceptions.md).
+- **Slice (test slice)**: a test that starts only part of the Spring application, such as `@WebMvcTest` for the web layer or `@DataJpaTest` for repositories. See [9.11](09-testing/11-controller-tests-webmvctest.md) and [9.12](09-testing/12-repository-tests-datajpatest.md).
+- **Smoke test**: a quick test that only checks that something starts or runs at all. See [9.1](09-testing/01-why-we-test-and-the-test-pyramid.md).
+- **Spring Initializr**: the Spring team's project generator at start.spring.io. You pick the build tool, Java version and dependencies, and it gives you a ready-to-run project as a zip. See [3.1](03-fundamentals/01-spring-initializr-and-common-starters.md).
+- **Spring profile**: a named set of settings, such as `dev` or `prod`, loaded from `application-{profile}.properties` on top of the main file when the profile is active. See [2.6](02-spring-core/06-profiles-and-configuration.md) and [E.1](extra/01-build-tools-and-config.md).
+- **Spy**: a test double that wraps a real object: calls go to the real methods unless replaced, and they're recorded. See [9.10](09-testing/10-mockito-deeper.md).
+- **Starter**: one dependency, named `spring-boot-starter-*`, that brings in a curated bundle of libraries that work together. Its classes on the classpath trigger the matching auto-configuration. See [3.1](03-fundamentals/01-spring-initializr-and-common-starters.md) and [2.5](02-spring-core/05-how-auto-configuration-works.md).
+- **State verification**: checking the result of the code, such as a returned value or a changed balance, rather than which calls it made. See [9.8](09-testing/08-mockito-basics.md).
+- **Strict stubs**: Mockito's default mode with `MockitoExtension`, which fails a test for stubs it never used or for calls with arguments that don't match a stub. See [9.9](09-testing/09-mockito-in-practice.md).
+- **Stub**: a test double that returns answers you prepared. See [9.8](09-testing/08-mockito-basics.md).
+- **Test data builder**: a small class that creates test objects with sensible defaults, so each test only states what matters to it. See [9.15](09-testing/15-test-data-builders-and-fixtures.md).
+- **Test double**: any object that stands in for a real one in a test: a dummy, stub, spy, mock, or fake. See [9.8](09-testing/08-mockito-basics.md).
+- **Test lifecycle**: the order in which JUnit creates the test class and runs setup, test, and cleanup methods. See [9.6](09-testing/06-test-lifecycle-and-setup.md).
+- **Test pyramid**: a guide for the mix of tests: many fast unit tests, fewer integration tests, and very few end-to-end tests. See [9.1](09-testing/01-why-we-test-and-the-test-pyramid.md).
+- **Test suite**: all the automated tests of a project together. See [9.1](09-testing/01-why-we-test-and-the-test-pyramid.md).
+- **Test-driven development (TDD)**: writing a failing test first, then the code to pass it, then cleaning up: red, green, refactor. See [9.16](09-testing/16-what-makes-a-good-test.md).
+- **Testcontainers**: a library that starts real services, such as PostgreSQL, in Docker containers for tests. See [9.14](09-testing/14-testcontainers.md).
+- **Unit test**: a test of one small piece, usually one class, on its own, with no Spring, database, or network. See [9.1](09-testing/01-why-we-test-and-the-test-pyramid.md) and [9.2](09-testing/02-your-first-unit-test.md).
+- **Wrapper (mvnw / gradlew)**: a small script stored in the project that downloads and runs the exact Maven or Gradle version the project pins, so everyone builds with the same version. See [E.1](extra/01-build-tools-and-config.md).

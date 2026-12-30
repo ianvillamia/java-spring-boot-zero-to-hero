@@ -1,0 +1,523 @@
+/* Drill mode: level badges, the layered typing area (the same at every level, only the
+   ghost answer's opacity changes), the Auto-import switch and imports strip, and the
+   side-by-side check. */
+
+/* ---------- sidebar ---------- */
+
+.level-badge {
+  flex: none;
+  margin-left: auto;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  line-height: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--track);
+  color: var(--text-secondary);
+}
+
+.level-badge.l2 {
+  background: var(--partly-soft);
+  color: var(--partly);
+}
+
+.level-badge.l3 {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.level-badge.l4 {
+  background: var(--correct-soft);
+  color: var(--correct);
+}
+
+/* Drill titles keep their case ("application.yml"), unlike other sidebar labels. */
+#nav .drill-row .label::first-letter {
+  text-transform: none;
+}
+
+#nav .drill-row.active .level-badge {
+  background: rgba(255, 255, 255, 0.16);
+  color: inherit;
+}
+
+#nav .part-row .count {
+  margin-left: auto;
+}
+
+.drill-foot-note {
+  margin-top: 4px;
+  font-size: 11.5px;
+  line-height: 16px;
+  color: var(--text-muted);
+}
+
+/* ---------- overview ---------- */
+
+.drill-home-actions {
+  margin-bottom: 24px;
+}
+
+.drill-track-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+}
+
+.drill-track-card .level-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.drill-track-card h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.drill-track-card .track-count {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.drill-track-card .button-row {
+  margin: 0;
+  justify-content: space-between;
+}
+
+.level-bar {
+  display: flex;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.level-bar .l1 {
+  background: var(--border-strong);
+}
+
+.level-bar .l2 {
+  background: var(--partly);
+}
+
+.level-bar .l3 {
+  background: var(--primary);
+}
+
+.level-bar .l4 {
+  background: var(--correct);
+}
+
+.drill-problems ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+/* ---------- a drill ---------- */
+
+.level-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.level-steps .step {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-nav);
+  background: var(--surface-raised);
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.level-steps .step.done {
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+}
+
+.level-steps .step.current {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--inverse-text);
+  font-weight: 600;
+}
+
+/* The meta row above the drill: level on the left of the Auto-import switch. */
+.drill-meta-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Auto-import switch: a real checkbox (keyboard and screen readers), drawn as a switch. */
+.drill-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.drill-switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.drill-switch .switch-track {
+  position: relative;
+  flex: none;
+  width: 28px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: background var(--fast);
+}
+
+.drill-switch .switch-track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  transition: transform var(--fast);
+}
+
+.drill-switch input:checked + .switch-track {
+  background: var(--correct);
+}
+
+.drill-switch input:checked + .switch-track::after {
+  transform: translateX(12px);
+}
+
+.drill-switch input:focus-visible + .switch-track {
+  box-shadow: var(--focus-ring);
+}
+
+.drill-task {
+  margin: -8px 0 16px;
+  color: var(--text-secondary);
+  font-size: calc(var(--reading-size) * 0.85);
+  line-height: 1.55;
+}
+
+/* The typing area: the textarea sits on top of the ghost and marks layers. All three
+   share the same font, size, line height, padding and border so the text lines up.
+   --ghost-opacity is set per level from core/drill/levels.js (0.55, 0.28, 0.12, 0). */
+.drill-editor {
+  --drill-font: calc(var(--reading-size) * 0.7);
+  --drill-text: #ece7de;
+  position: relative;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: var(--canvas);
+  box-shadow: var(--shadow-floating);
+  overflow: hidden;
+}
+
+/* The code part of the editor: the layers are placed over the textarea inside it, so the
+   imports strip above never shifts them. */
+.drill-code {
+  position: relative;
+}
+
+/* Auto-import: read-only import lines above the code, lined up with the typed text
+   (same font, and the textarea's 18px padding plus its 1px border). */
+.drill-imports {
+  padding: 10px 19px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: #bdb8ae;
+  font-family: var(--mono);
+  font-size: var(--drill-font);
+  line-height: 1.7;
+  white-space: pre;
+  overflow-x: auto;
+  cursor: default;
+}
+
+.drill-imports[hidden] {
+  display: none;
+}
+
+.drill-imports .import-line {
+  margin: 0 -6px;
+  padding: 0 6px;
+  border-radius: 4px;
+}
+
+.drill-imports .kw {
+  color: #f08a8d;
+}
+
+/* A new import fades in with a brief highlight, like an IDE adding it. */
+.drill-imports .import-line.fresh {
+  animation: drill-import-in 1.4s ease-out;
+}
+
+@keyframes drill-import-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+    background: rgba(111, 197, 138, 0.3);
+  }
+  20% {
+    opacity: 1;
+    transform: none;
+    background: rgba(111, 197, 138, 0.3);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drill-imports .import-line.fresh {
+    animation: none;
+  }
+}
+
+.drill-editor.has-imports .drill-input {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.drill-input,
+.drill-layer {
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid transparent;
+  font-family: var(--mono);
+  font-size: var(--drill-font);
+  line-height: 1.7;
+  letter-spacing: 0;
+  tab-size: 4;
+  white-space: pre;
+}
+
+.drill-input {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  resize: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--drill-text);
+  caret-color: #ffffff;
+  outline: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.drill-input::placeholder {
+  color: #8f8c86;
+}
+
+.drill-input:focus {
+  border-color: var(--primary);
+  box-shadow: var(--focus-ring);
+}
+
+/* L1 to L3: the marks layer draws the typed text (wrong characters in red), so the
+   textarea's own text is transparent and every character shows once, crisp. */
+.drill-editor.live .drill-input {
+  color: transparent;
+}
+
+.drill-editor.live .drill-input::selection {
+  background: rgba(120, 150, 220, 0.35);
+  color: transparent;
+}
+
+.drill-editor.locked .drill-input {
+  color: #bdb8ae;
+}
+
+/* After "Check" the answer is in the side-by-side view, so the ghost steps aside. */
+.drill-editor.locked .drill-layer {
+  display: none;
+}
+
+.drill-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.drill-layer-inner {
+  min-width: max-content;
+}
+
+.drill-ghost {
+  z-index: 0;
+  color: var(--drill-text);
+  opacity: var(--ghost-opacity, 0.55);
+}
+
+/* The part of the ghost already typed over: hidden, the typed text is drawn there. */
+.drill-ghost .covered {
+  color: transparent;
+}
+
+.drill-marks {
+  z-index: 1;
+  color: var(--drill-text);
+}
+
+.drill-marks .wrong-char {
+  border-radius: 2px;
+  background: rgba(224, 87, 92, 0.32);
+  color: #ff8a8e;
+}
+
+.drill-status.has-wrong {
+  color: var(--wrong);
+}
+
+/* ---------- after "Check" ---------- */
+
+.drill-result:empty {
+  display: none;
+}
+
+.drill-result {
+  margin-top: 24px;
+}
+
+.drill-verdict {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: var(--text-secondary);
+  font-size: calc(var(--reading-size) * 0.75);
+}
+
+.drill-diff {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-bottom: 16px;
+  padding: 0 0 10px;
+  border-radius: 12px;
+  background: var(--canvas);
+  box-shadow: var(--shadow-floating);
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: calc(var(--reading-size) * 0.62);
+  line-height: 1.7;
+  color: #ece7de;
+}
+
+.drill-diff .head {
+  padding: 10px 14px 8px;
+  font-family: var(--font);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a9a49b;
+}
+
+.drill-diff .head:nth-child(odd),
+.drill-diff .cell.yours {
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.drill-diff .cell {
+  display: grid;
+  grid-template-columns: 1.6em minmax(0, 1fr);
+  min-height: 1.7em;
+  padding: 0 14px 0 6px;
+}
+
+.drill-diff .cell .code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.drill-diff .sign {
+  text-align: center;
+  color: #8f8c86;
+  user-select: none;
+}
+
+.drill-diff .cell.yours.changed,
+.drill-diff .cell.yours.extra {
+  background: rgba(213, 83, 87, 0.18);
+}
+
+.drill-diff .cell.answer.changed,
+.drill-diff .cell.answer.missing {
+  background: rgba(63, 143, 90, 0.22);
+}
+
+.drill-diff .cell.yours .sign {
+  color: #e0777b;
+}
+
+.drill-diff .cell.answer .sign {
+  color: #6fc58a;
+}
+
+.drill-diff .cell.same .sign {
+  color: transparent;
+}
+
+.drill-diff .cell.yours .diff {
+  border-radius: 2px;
+  background: rgba(224, 87, 92, 0.55);
+}
+
+.drill-diff .cell.answer .diff {
+  border-radius: 2px;
+  background: rgba(95, 181, 122, 0.5);
+}
+
+.drill-diff .cell.empty {
+  background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(255, 255, 255, 0.04) 6px 12px);
+}
+
+.drill-level-buttons {
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.drill-level-buttons .grow {
+  flex: 1;
+}
+
+.drill-level-note {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.drill-attempts {
+  margin-top: 28px;
+}
+
+.answer-foot.drill-foot {
+  align-items: center;
+}

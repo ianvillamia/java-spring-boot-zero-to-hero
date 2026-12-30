@@ -1,0 +1,25 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Local demo credentials used only in the secure-coding lessons"
+condition = "AND"
+targetRules = ["curl-auth-user"]
+regexTarget = "secret"
+paths = [
+  '''(^|/)learning/11-secure-coding/03-ownership-checks-and-idor\.md$''',
+  '''(^|/)learning/11-secure-coding/04-safe-inputs-validation-and-mass-assignment\.md$''',
+  '''(^|/)learning/11-secure-coding/05-safe-queries-and-injection\.md$''',
+]
+regexes = [
+  '''^alice:alice-pass$''',
+  '''^bob:bob-pass$''',
+]
+
+[[allowlists]]
+description = "Local generated files and dependencies that Git does not track"
+paths = [
+  '''(^|/)node_modules/''',
+  '''^(\./)?dist/''',
+  '''^(\./)?\.git/''',
+]

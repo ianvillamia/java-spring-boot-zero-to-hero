@@ -1,0 +1,109 @@
+#!/usr/bin/env node
+// Run with Playwright available locally or via NODE_PATH.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { createIdentificationRepository } from '../src/infrastructure/identification-repository.js';
+import { findItem } from '../src/core/identification/catalog.js';
+
+const require = createRequire(import.meta.url);
+const { _electron } = require('playwright');
+const root = path.resolve(import.meta.dirname, '..');
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'jclaude-shots-'));
+const env = { ...process.env, JCLAUDE_E2E: '1', JCLAUDE_PROJECT_DIR: root,
+  JCLAUDE_RESULTS_DIR: path.join(temp, 'results'), JCLAUDE_USER_DATA_DIR: path.join(temp, 'profile') };
+delete env.ELECTRON_RUN_AS_NODE;
+delete env.JCLAUDE_E2E_SEED;
+let app, page;
+try {
+  app = await _electron.launch({ executablePath: require('electron'), args: [root], env });
+  page = await app.firstWindow();
+  page.setDefaultTimeout(4500);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const locate = (selector, hasText) => page.locator(selector, { hasText }).first();
+  const click = (selector, text) => locate(selector, text).click();
+  async function shot(name) {
+    await page.mouse.move(0, 0);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(1000);
+    const body = await page.locator('body').innerText();
+    if (/dean|\/Users\/|[\w.-]+@[\w.-]+\.[a-z]+|sk-[\w-]{15}/i.test(body)) throw Error('Check private text');
+    await page.screenshot({ path: path.join(root, 'docs/screenshots', name + '.png'), scale: 'css', animations: 'disabled' });
+    console.log(name);
+  }
+
+  await click('.part-row', '1 ·');
+  for (let i = 0; i < 2; i++) {
+    await page.locator('.part-lessons .lesson-row').nth(i).click();
+    await click('.read-toggle', 'Mark as read');
+    await locate('.lesson-row.active.read').waitFor();
+  }
+  await page.locator('.part-lessons .lesson-row').nth(2).click();
+  await locate('.read-toggle', 'Mark as read').waitFor();
+  await shot('learn-lesson');
+
+  await click('.part-quiz-row');
+  await click('.pq-start');
+  const examples = {
+    'pq1-jndi': 'JNDI',
+    'pq1-ejb-why-hard-to-test': 'The bean looked up dependencies through JNDI inside the application server. Even a simple balance check meant deploying the bean before running the test.',
+    'pq1-ejb': 'EJB',
+    'pq1-pojo': 'POJO',
+    'pq1-dependency-injection': 'Dependency injection',
+    'pq1-why-spring-code-is-testable': 'I can construct a plain Java service with a fake repository and test it directly without starting the server.',
+  };
+  await locate('.pq-taking').waitFor();
+  while (true) {
+    const id = await locate('.pq-taking').getAttribute('data-id');
+    if (examples[id]) await locate('.pq-input, .pq-textarea').fill(examples[id]);
+    if (await locate('.pq-submit').count()) break;
+    await click('.pq-next');
+  }
+  await click('.pq-submit');
+  await click('.modal button', 'Submit quiz');
+  await locate('.pq-card.recall').evaluate(el => el.scrollIntoView({ block: 'center' }));
+  await shot('part-quiz-review');
+
+  await page.evaluate(() => window.api.mode.enterDrill());
+  await click('.drill-track-card .primary-button', 'Start at drill 1');
+  const code = await locate('.drill-ghost').textContent();
+  await locate('.drill-input').fill(code.slice(0, Math.floor(code.length / 2)));
+  await shot('drill-typing');
+  await locate('.drill-input').fill(code.replace('.run(', '.start('));
+  await click('.drill-check');
+  await locate('.drill-verdict').waitFor();
+  await locate('.drill-verdict').evaluate(el => el.scrollIntoView({ block: 'center' }));
+  await shot('drill-check');
+
+  await click('.back-to-learn');
+  await locate('body[data-mode="learn"]').waitFor();
+  await page.evaluate(() => window.api.test.menuPractice());
+  await locate('.phrase-input').pressSequentially('I am ready');
+  await click('.modal .primary-button', 'Switch to Practice');
+  await click('#nav .row', 'Code practice');
+  await click('.level-card', 'Easy');
+  const answers = await page.evaluate(async () => (await window.api.practice.loadCode('easy')).snippets[0].blanks.map(b => b.answer));
+  for (const [i, answer] of answers.slice(0, 2).entries()) await page.locator('input.code-blank').nth(i).fill(answer);
+  await shot('code-practice');
+
+  await click('#nav .row', 'Identification');
+  await click('.ident-parts .seg-button', '2 · Spring core');
+  await click('.ident-versions .seg-button', 'Version 1');
+  await click('.ident-sizes .seg-button', '10');
+  await click('.ident-overview .primary-button', 'Start');
+  const catalog = createIdentificationRepository({ identificationDir: path.join(root, 'identification') }).catalog();
+  const item = await locate('.ident-quiz').getAttribute('data-id');
+  await locate('.ident-input').fill(findItem(catalog, item).answer);
+  await shot('identification');
+
+  await click('#nav .row', 'Levels');
+  await click('.level-card', 'Easy');
+  await click('.version-card', 'Version 1');
+  await locate('textarea.answer-box').fill('EJB 2 tied business logic to the application server. A transfer service needed several interfaces, XML descriptors and JNDI lookups. Even a small change meant redeploying the application to test it. Spring let us write plain Java classes and inject dependencies, so we could test the service with a fake repository.');
+  await shot('practice-quiz');
+  // Reuse the committed ai-grader-results.png. Never submit the quiz here.
+} finally {
+  await app?.close();
+  fs.rmSync(temp, { recursive: true, force: true });
+}

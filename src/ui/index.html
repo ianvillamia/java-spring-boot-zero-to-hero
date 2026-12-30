@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data: https:; font-src 'self' file: data:"
+    />
+    <title>Java Spring Boot: Zero to Hero</title>
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/learn.css" />
+    <link rel="stylesheet" href="styles/practice.css" />
+    <link rel="stylesheet" href="styles/drill.css" />
+  </head>
+  <body data-mode="learn">
+    <header id="titlebar">
+      <button id="toggle-sidebar" class="bar-button" aria-label="Show menu" aria-pressed="true">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="3.5" width="15" height="13" rx="2" />
+          <path d="M7.5 3.5v13" />
+        </svg>
+      </button>
+      <span id="titlebar-text">Java Spring Boot: Zero to Hero</span>
+      <div class="bar-group">
+        <button id="text-smaller" class="bar-button" title="Smaller text">A−</button>
+        <button id="text-bigger" class="bar-button bigger" title="Bigger text">A+</button>
+      </div>
+    </header>
+
+    <div id="app">
+      <aside id="sidebar">
+        <div class="sidebar-inner">
+          <div class="sidebar-head">
+            <span id="folder-name">Java Spring Boot: Zero to Hero</span>
+            <button id="collapse-sidebar" class="icon-button" title="Hide menu (⌘\)" aria-label="Hide menu">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5L7 10l5 5" />
+              </svg>
+            </button>
+          </div>
+          <nav id="nav"></nav>
+          <div id="sidebar-foot"></div>
+        </div>
+      </aside>
+
+      <button id="expand-sidebar" class="icon-button sidebar-expand" title="Show menu (⌘\)" aria-label="Show menu">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 5l5 5-5 5" />
+        </svg>
+      </button>
+
+      <main id="main"></main>
+    </div>
+
+    <div id="modal-root"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
