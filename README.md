@@ -1,3 +1,5 @@
+![Java Spring Boot: Zero to Hero — Lessons, quizzes, typing drills, and an AI grader.](docs/brand/banner.png)
+
 # Java Spring Boot: Zero to Hero
 
 A desktop app for learning Spring Boot: read the lessons, type the code from memory, and test yourself with quizzes.
